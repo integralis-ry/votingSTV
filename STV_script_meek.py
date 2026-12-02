@@ -21,22 +21,18 @@ def truncate_9(value):
     )
 
 #constants, DO CHANGE
-election_filename = "Election form (test)(1-1).xlsx"
-candidates_to_choose = 6
-random.seed(42) #pre-determined random seed for auditing
+election_filename = "Election_data.xlsx"
+candidates_to_choose = 1 #THIS MUST BE CHANGED
+random.seed(42) #pre-determined random seed to ensure reproducibility. Change this to something random before running the election.
 
 #load from excel
 election_excel =  pd.read_excel(election_filename)
 
-# Column G = index 6
-# Column H = index 7
-
-vote_data = election_excel.iloc[:, 6]
-cutoff_data = election_excel.iloc[:, 7]
+vote_data = election_excel.iloc[:, 0]
 
 ballots = []
 
-for votes, cutoff in zip(vote_data, cutoff_data):
+for votes in vote_data:
     ranked_candidates = str(votes).split(";")
 
     ranked_candidates = [
@@ -44,15 +40,6 @@ for votes, cutoff in zip(vote_data, cutoff_data):
         for candidate in ranked_candidates
         if candidate.strip()
     ]
-
-    cutoff = int(cutoff)
-    if cutoff < 1:
-        raise ValueError("A ballot must rank at least one candidate")
-
-    if cutoff > len(ranked_candidates):
-        raise ValueError("Cutoff exceeds the number of ranked candidates")
-    
-    ranked_candidates = ranked_candidates[:cutoff]
 
     ballots.append(ranked_candidates)
 
